@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Kayla 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap');
+
+    :root{
+      --bg1:#ff9a9e; --bg2:#fad0c4; --accent:#ff4b5c; --glass: rgba(255,255,255,0.14);
+      --glow-color: rgba(255,75,92,0.9);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.06), transparent 10%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      padding:24px; overflow:auto; color:#222; min-height:100vh; gap:20px;
+    }
+    .wrap{ width:100%; display:flex; justify-content:center; padding-bottom:60px; }
+    .card{
+      width:100%; max-width:880px; border-radius:20px; padding:24px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: 0 14px 50px rgba(0,0,0,0.18); position:relative; overflow:visible;
+    }
+
+    /* header/title */
+    .header{ text-align:center; color:#fff; margin-bottom:8px; position:relative; z-index:4 }
+    .title{
+      font-family:'Pacifico',cursive; font-size:2.8rem; letter-spacing:1px;
+      color:#fff; text-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      display:inline-block;
+      opacity:1; /* shown via JS per-letter */
+    }
+    .subtitle{ font-size:1rem; color:#fff; margin-top:6px; opacity:0.95 }
+
+    /* decorative layers behind header */
+    .decor-back { position:absolute; left:0; top:0; width:100%; height:160px; pointer-events:none; z-index:1; overflow:visible; }
+    /* message */
+    .stage{ margin-top:18px; display:flex; flex-direction:column; align-items:center; gap:18px; position:relative; z-index:5 }
+    .message-box{
+      width:100%; background:var(--glass); padding:18px; border-radius:16px;
+      color:#fff; backdrop-filter: blur(8px); text-align:left; font-size:1.05rem; line-height:1.6;
+      min-height:160px; position:relative; overflow:hidden;
+    }
+    .typed { white-space:pre-wrap; word-break:break-word; font-size:1.05rem; }
+    .cursor { display:inline-block; width:2px; height:1.1em; background:#fff; margin-left:6px; vertical-align:middle; animation:blink 1s steps(2,start) infinite; }
+    @keyframes blink{50%{opacity:0}}
+
+    /* small entrance classes for paragraphs */
+    .enter-left { animation:enterLeft 700ms cubic-bezier(.2,.9,.2,1) both; }
+    .enter-right { animation:enterRight 700ms cubic-bezier(.2,.9,.2,1) both; }
+    .enter-top { animation:enterTop 700ms cubic-bezier(.2,.9,.2,1) both; }
+    .enter-bottom { animation:enterBottom 700ms cubic-bezier(.2,.9,.2,1) both; }
+    @keyframes enterLeft { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes enterRight{ from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes enterTop{ from{opacity:0;transform:translateY(-22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes enterBottom{ from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    .glow { text-shadow: 0 0 12px rgba(255,255,255,0.85), 0 0 22px var(--glow-color); }
+
+    /* video reveal */
+    .video-box{
+      width:100%; max-width:780px; height:380px; border-radius:14px; overflow:hidden;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+      box-shadow: 0 12px 36px rgba(0,0,0,0.2);
+      display:flex; align-items:center; justify-content:center; position:relative;
+      transform: translateY(40px) scale(0.86); opacity:0; transition: transform 800ms cubic-bezier(.2,.9,.2,1), opacity 800ms ease;
+    }
+    .video-box.show { transform: translateY(0) scale(1); opacity:1; }
+    .video-box video{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .controls{ margin-top:12px; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap }
+    .btn{ background:#fff; color:var(--accent); padding:10px 16px; border-radius:999px; text-decoration:none; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,0.12); border:none; cursor:pointer }
+    .btn.secondary{ background: rgba(255,255,255,0.12); color:#fff }
+
+    .small-note{ font-size:0.9rem; color: rgba(255,255,255,0.95); text-align:center; margin-top:8px }
+    footer{ text-align:center; color:rgba(255,255,255,0.9); margin-top:12px; font-size:0.95rem }
+
+    /* particle/element layers */
+    .particles, .hearts, .stars, .balloons, .flowers { position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:2; mix-blend-mode:screen; }
+    .icon { position:fixed; pointer-events:none; z-index:10; transform-origin:center; will-change:transform,opacity; }
+
+    .confetti-piece{ position:fixed; width:8px; height:12px; pointer-events:none; z-index:3; }
+
+    /* surprise big message */
+    .surprise {
+      position:fixed; left:50%; top:45%; transform:translate(-50%,-50%) scale(0.8);
+      font-family:'Pacifico',cursive; font-size:3.4rem; color:#fff; text-align:center;
+      padding:20px 28px; border-radius:18px; z-index:20; pointer-events:none;
+      opacity:0; transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1);
+      text-shadow: 0 14px 40px rgba(0,0,0,0.4);
+    }
+    .surprise.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+    @media (max-width:820px){
+      .card{ padding:18px }
+      .video-box{ height:320px }
+      .title{ font-size:2.4rem }
+      .surprise{ font-size:2.4rem }
+    }
+    @media (max-width:420px){
+      .video-box{ height:220px }
+      .message-box{ min-height:140px }
+      .title{ font-size:1.9rem }
+      .surprise{ font-size:1.8rem }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card" role="main" aria-label="Kartu Ucapan Ulang Tahun untuk Kayla">
+      <div class="header">
+        <div class="decor-back" aria-hidden="true"></div>
+        <!-- Title: we'll animate this per-letter -->
+        <div id="titleContainer" class="title" aria-hidden="false"></div>
+        <div class="subtitle">Untuk cinta yang selalu membuat hariku berwarna</div>
+      </div>
+
+      <div class="stage">
+        <div class="message-box" aria-live="polite">
+          <div id="typed" class="typed"></div><span id="cursor" class="cursor" aria-hidden="true"></span>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:center;width:100%;flex-wrap:wrap;margin-top:6px">
+          <button class="btn" id="revealBtn">💌 Klik untuk lihat pesan spesial</button>
+          <button class="btn" id="heartBtn">❤️ Tekan Hati</button>
+          <button class="btn" id="playMusic">🎶 Musik Latar</button>
+          <a class="btn" id="downloadBtn" href="#" download="untuk_sayang_aku.html">💾 Simpan Halaman</a>
+        </div>
+
+        <div class="video-box" id="videoBox" aria-hidden="true">
+          <video id="mainVideo" src="kayla.mp4" controls preload="metadata"></video>
+        </div>
+
+        <div class="small-note">Letakkan <strong>kayla.mp4</strong> dan (opsional) <strong>music.mp3</strong> di folder yang sama dengan file ini.</div>
+
+        <footer>Bagikan link ini ke Kayla — biar dia tahu betapa spesialnya dia ✨</footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- layers -->
+  <div class="particles" id="particlesLayer"></div>
+  <div class="hearts" id="heartsLayer"></div>
+  <div class="stars" id="starsLayer"></div>
+  <div class="balloons" id="balloonsLayer"></div>
+  <div class="flowers" id="flowersLayer"></div>
+
+  <!-- surprise -->
+  <div id="surprise" class="surprise" aria-hidden="true">I LOVE YOU KAYLA 💍❤️</div>
+
+  <!-- audio -->
+  <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+  <script>
+    /* ---------- CONFIG ---------- */
+    const titleText = "Happy Birthday Kayla 💖";
+    const paragraphs = [
+`Untuk Kayla yang selalu bikin hari-hariku penuh warna, selamat ulang tahun sayangku 🎂`,
+`Kamu itu kombinasi sempurna: manis kayak dessert, kocak kayak meme, dan elegan kayak runway. Terima kasih sudah nemenin aku yang kadang konyol ini.`,
+`Semoga tahun ini penuh tawa, kejutan manis, dan semua mimpimu dikasih jalan. Aku janji akan terus jadi sandaranmu—siap ngasih pelukan hangat, nonton film bareng, dan jadi penyemangat tiap hari 😘`,
+`Selamat ulang tahun, Kayla. Aku cinta kamu bukan cuma karena senyummu, tapi karena kamu membuat aku ingin jadi versi yang lebih baik.    Semoga semua harapan dan mimpimu dikabulkan. Aku janji akan selalu ada untukmu — nemenin, ngeremehin, dan ngerayu kamu tiap hari 😘 💞`
+  
+    ];
+    const specialMessage = `PS: Aku sudah siap merencanakan surprise kecil—siap-siap ya! Love you forever ❤️✨`;
+
+    // typing speeds (per letter for title, per sentence for paragraphs)
+    const titleCharDelay = 60;
+    const paraSentenceDelay = 600; // pause between sentences
+    const sentenceCharDelay = 28; // per character inside sentence (fast per-sentence)
+    const punctPause = 240;
+
+    /* ---------- DOM ---------- */
+    const titleContainer = document.getElementById('titleContainer');
+    const typedEl = document.getElementById('typed');
+    const cursorEl = document.getElementById('cursor');
+    const revealBtn = document.getElementById('revealBtn');
+    const heartBtn = document.getElementById('heartBtn');
+    const playMusicBtn = document.getElementById('playMusic');
+    const videoBox = document.getElementById('videoBox');
+    const mainVideo = document.getElementById('mainVideo');
+    const bgMusic = document.getElementById('bgMusic');
+    const particlesLayer = document.getElementById('particlesLayer');
+    const heartsLayer = document.getElementById('heartsLayer');
+    const starsLayer = document.getElementById('starsLayer');
+    const balloonsLayer = document.getElementById('balloonsLayer');
+    const flowersLayer = document.getElementById('flowersLayer');
+    const surpriseEl = document.getElementById('surprise');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    const delay = ms => new Promise(res => setTimeout(res, ms));
+
+    /* ---------- TITLE: per-letter + glow pulse + background flower/star fall ---------- */
+    async function typeTitle(text){
+      titleContainer.textContent = ""; // clear
+      for(let i=0;i<text.length;i++){
+        const ch = text[i];
+        titleContainer.textContent += ch;
+        // tiny glow pulse on capitals or emoji
+        if(/[A-Z❤💖💞💍]/.test(ch)) {
+          titleContainer.classList.add('glow');
+          setTimeout(()=> titleContainer.classList.remove('glow'), 300);
+        }
+        // spawn small sparkle behind
+        if(Math.random() < 0.18) spawnStar(Math.random()*80 + 10);
+        await delay(titleCharDelay);
+      }
+      // after title typed, trigger gentle petal fall and more sparkle
+      startDecorativeFalls();
+    }
+
+    /* ---------- MESSAGE: per-sentence reveal (one sentence then pause) ---------- */
+    async function typeParagraphsBySentence(pars){
+      for(let i=0;i<pars.length;i++){
+        // split into sentences by punctuation (.)!? and keep punctuation
+        const sentences = pars[i].match(/[^.!?]+[.!?]?/g) || [pars[i]];
+        for(const s of sentences){
+          // create wrapper with directional entrance class
+          const wrapper = document.createElement('div');
+          wrapper.className = chooseEnterClass(i) + ' glow';
+          typedEl.appendChild(wrapper);
+          await typeIntoElementByChar(s.trim(), wrapper);
+          // small pause between sentences
+          await delay(paraSentenceDelay);
+        }
+        // paragraph gap
+        appendText('\n\n');
+        await delay(300);
+      }
+    }
+
+    function appendText(txt){
+      // not used for paragraphs (we type into wrappers), but keep safe
+      typedEl.innerText += txt;
+      typedEl.innerHTML = typedEl.innerText.replace(/\n/g, '<br>');
+    }
+
+    async function typeIntoElementByChar(text, el){
+      for(let i=0;i<text.length;i++){
+        const ch = text[i];
+        el.textContent += ch;
+        if(/[.,!?]/.test(ch)) await delay(punctPause);
+        await delay(sentenceCharDelay);
+      }
+    }
+
+    function chooseEnterClass(index){
+      const classes = ['enter-left','enter-right','enter-top','enter-bottom'];
+      return classes[index % classes.length];
+    }
+
+    /* ---------- Decorative particle systems ---------- */
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function startParticleLoops(){
+      // continuous gentle small particles (sparks)
+      setInterval(()=> spawnSpark(rand(5,95)), 650);
+      setInterval(()=> spawnStar(rand(5,95)), 900);
+      setInterval(()=> spawnFlower(rand(5,95)), 1200);
+      setInterval(()=> spawnBalloon(rand(5,95)), 1600);
+    }
+
+    function startDecorativeFalls(){
+      // petals fall personal for title
+      for(let i=0;i<8;i++){
+        setTimeout(()=> spawnPetal(rand(10,90)), i*240);
+      }
+    }
+
+    function spawnSpark(x){
+      const el = document.createElement('div');
+      el.className = 'icon';
+      el.style.left = x + 'vw';
+      el.style.top = '14vh';
+      el.style.fontSize = (8 + Math.random()*14) + 'px';
+      el.style.opacity = 0.95;
+      el.textContent = '✨';
+      particlesLayer.appendChild(el);
+      const dur = 1100 + Math.random()*1400;
+      el.animate([{ transform: 'translateY(0) scale(.6)', opacity:1 }, { transform: `translateY(${90 + Math.random()*120}px) scale(1.6)`, opacity:0 }], { duration: dur, easing:'ease-out' });
+      setTimeout(()=> el.remove(), dur+50);
+    }
+
+    function spawnStar(x){
+      const el = document.createElement('div');
+      el.className = 'icon';
+      el.style.left = x + 'vw';
+      el.style.top = '-4vh';
+      el.style.fontSize = (10 + Math.random()*20) + 'px';
+      el.style.opacity = 0.95;
+      el.textContent = ['✨','⭐️'][Math.floor(Math.random()*2)];
+      starsLayer.appendChild(el);
+      const dur = 1200 + Math.random()*1600;
+      el.animate([{ transform:'translateY(0) scale(.7)', opacity:1 }, { transform:`translateY(${220 + Math.random()*300}px) scale(1.2)`, opacity:0 }], { duration: dur, easing:'ease-out' });
+      setTimeout(()=> el.remove(), dur+50);
+    }
+
+    function spawnBalloon(x){
+      const el = document.createElement('div');
+      el.className = 'icon';
+      el.style.left = x + 'vw';
+      el.style.bottom = '-40px';
+      el.style.fontSize = (28 + Math.random()*22) + 'px';
+      el.style.opacity = 0.95;
+      el.textContent = '🎈';
+      balloonsLayer.appendChild(el);
+      const dur = 6000 + Math.random()*4200;
+      el.animate([{ transform:'translateY(0) scale(.9)', opacity:1 }, { transform:`translateY(-${700 + Math.random()*360}px) scale(1.05)`, opacity:0 }], { duration: dur, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=> el.remove(), dur+50);
+    }
+
+    function spawnFlower(x){
+      const el = document.createElement('div');
+      el.className = 'icon';
+      el.style.left = x + 'vw';
+      el.style.bottom = '-30px';
+      el.style.fontSize = (16 + Math.random()*20) + 'px';
+      el.style.opacity = 1;
+      el.textContent = ['🌸','🌺','🌼'][Math.floor(Math.random()*3)];
+      flowersLayer.appendChild(el);
+      const dur = 3800 + Math.random()*3000;
+      el.animate([{ transform:'translateY(0) rotate(0deg)', opacity:1 }, { transform:`translateY(-${520 + Math.random()*320}px) rotate(${rand(90,540)}deg)`, opacity:0 }], { duration: dur, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=> el.remove(), dur+50);
+    }
+
+    function spawnPetal(x){
+      const el = document.createElement('div');
+      el.className = 'icon';
+      el.style.left = x + 'vw';
+      el.style.top = Math.random()*25 + 'vh';
+      el.style.fontSize = (20 + Math.random()*26) + 'px';
+      el.style.opacity = 0.95;
+      el.textContent = '🌸';
+      heartsLayer.appendChild(el);
+      const dur = 2600 + Math.random()*2600;
+      el.animate([{ transform:'translateY(0) rotate(0deg)', opacity:1 }, { transform:`translateY(${420 + Math.random()*300}px) rotate(${rand(180,900)}deg)`, opacity:0 }], { duration: dur, easing:'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=> el.remove(), dur+50);
+    }
+
+    function confettiBurst(n){
+      for(let i=0;i<n;i++){
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = rand(10,90) + 'vw';
+        c.style.top = rand(10,40) + 'vh';
+        c.style.background = ['#ff4b5c','#ffd166','#6bf178','#7ad7ff','#ff9ac2','#ffd6a5'][Math.floor(Math.random()*6)];
+        c.style.width = (6 + Math.random()*8) + 'px';
+        c.style.height = (8 + Math.random()*14) + 'px';
+        document.body.appendChild(c);
+        const dur = 1400 + Math.random()*1600;
+        c.animate([{ transform:`translateY(0) rotate(${rand(0,360)}deg)`, opacity:1 }, { transform:`translateY(${600 + Math.random()*400}px) rotate(${rand(360,900)}deg)`, opacity:0.9 }], { duration: dur, easing:'cubic-bezier(.2,.9,.2,1)'});
+        setTimeout(()=> c.remove(), dur+50);
+      }
+    }
+
+    /* ---------- Interactions ---------- */
+    revealBtn.addEventListener('click', async () => {
+      revealBtn.disabled = true;
+      revealBtn.textContent = '✨ Menampilkan...';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'enter-top glow';
+      typedEl.appendChild(document.createElement('br'));
+      typedEl.appendChild(wrapper);
+      await typeIntoElementByChar(specialMessage, wrapper);
+      confettiBurst(18);
+      revealBtn.textContent = '💌 Pesan Ditampilkan';
+      setTimeout(()=> { revealBtn.disabled = false; revealBtn.textContent = '💌 Klik untuk lihat pesan spesial'; }, 1400);
+      if(!videoBox.classList.contains('show')){
+        videoBox.classList.add('show');
+        videoBox.setAttribute('aria-hidden','false');
+      }
+      wrapper.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    heartBtn.addEventListener('click', () => {
+      for(let i=0;i<12;i++) spawnPetal(rand(20,80));
+      const header = document.querySelector('.header .title');
+      header.classList.add('glow');
+      setTimeout(()=> header.classList.remove('glow'), 900);
+    });
+
+    playMusicBtn.addEventListener('click', () => {
+      if(bgMusic.paused){
+        bgMusic.play().then(()=> { playMusicBtn.textContent = '🔈 Musik Diputar'; }).catch(()=> { alert('Autoplay diblokir — tekan lagi.'); });
+      } else {
+        bgMusic.pause(); playMusicBtn.textContent = '🎶 Musik Latar';
+      }
+    });
+
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'untuk_sayang_aku.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    /* ---------- Sequence & Reveal Video + Surprise ---------- */
+    async function startSequence(){
+      // title
+      await typeTitle(titleText);
+      // short pause then paragraphs sentence-by-sentence
+      await delay(420);
+      await typeParagraphsBySentence(paragraphs);
+      // hide cursor
+      cursorEl.style.display = 'none';
+      // small pause then reveal video from bottom (scale)
+      await delay(500);
+      videoBox.classList.add('show');
+      videoBox.setAttribute('aria-hidden','false');
+      // play confetti and auto-scroll a little
+      confettiBurst(18);
+      if(window.innerWidth <= 420) videoBox.scrollIntoView({behavior:'smooth', block:'center'});
+      // after another pause, show big surprise
+      await delay(1400);
+      showSurprise();
+    }
+
+    function showSurprise(){
+      surpriseEl.classList.add('show');
+      surpriseEl.setAttribute('aria-hidden','false');
+      // big confetti + hearts
+      confettiBurst(40);
+      for(let i=0;i<30;i++) spawnPetal(rand(10,90));
+      // pulse scale then auto-hide after delay (optional keep)
+      setTimeout(()=> {
+        surpriseEl.classList.remove('show');
+      }, 4200);
+    }
+
+    /* ---------- small typing helpers used by reveal too ---------- */
+    async function typeIntoElementByChar(text, el){
+      for(let i=0;i<text.length;i++){
+        const ch = text[i];
+        el.textContent += ch;
+        if(/[.,!?]/.test(ch)) await delay(punctPause);
+        await delay(sentenceCharDelay);
+      }
+    }
+
+    /* ---------- fallback if video missing ---------- */
+    mainVideo.onerror = function(){
+      this.poster = '';
+      const p = document.createElement('p');
+      p.style.color = '#fff';
+      p.style.padding = '12px';
+      p.innerText = 'Ganti file "kayla.mp4" di folder yang sama dengan file ini untuk menampilkan video.';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'enter-bottom glow';
+      wrapper.appendChild(p);
+      videoBox.innerHTML = '';
+      videoBox.appendChild(wrapper);
+      videoBox.classList.add('show');
+    };
+
+    /* ---------- Init ---------- */
+    window.addEventListener('load', () => {
+      // start continuous particles
+      startParticleLoops();
+      // welcome confetti
+      confettiBurst(18);
+      // start main typed + reveals sequence
+      startSequence();
+      // try autoplay music
+      bgMusic.volume = 0.6;
+      bgMusic.play().then(()=> { playMusicBtn.textContent = '🔈 Musik Diputar'; }).catch(()=> { playMusicBtn.textContent = '🎶 Musik Latar'; });
+    });
+
+  </script>
+</body>
+</html>
